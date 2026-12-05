@@ -4,7 +4,17 @@
 
 源码在本机用 Zig 交叉编译为 AArch64 Linux、glibc 2.33；开发头文件来自 Debian 11 软件包，测试链接使用了本机掌机上已有的 SDL、SDL_ttf、SDL_image、libzip 和 libxml2。`Dockerfile` 是独立复现构建的草案，但尚未在 Docker 中验证。开发时请自行确认系统库的许可和目标设备兼容性。
 
-字号上限为 40；正文支持五秒一行的连续滚动，手动按键会停止自动滚动；进度栏使用独立 18 号字体。在用户当前设备的任天堂式按键标识下，Y 开关自动阅读，X 打开阅读器内部菜单。以上功能已编译，源码测试版已由用户在当前 Brick 上确认正常打开和滚动，但尚需完整检查各选项以及其他设备和固件。
+V1 的 Brick / Brick Pro 安装配置和启动脚本位于 `packaging/brick/`。安装目录名为 `BrickRead`，书库和阅读数据分别位于 `Books/` 和 `ReadingData/`。启动脚本将画面设置为 1024 × 768，并启动 `gptokeyb` 映射按键。正文按 START 切换自动阅读，MENU 打开阅读设置。
+
+V1 候选使用 Zig 0.17.1 的 C++ 编译器构建。准备面向 AArch64 的 SDL、SDL_ttf、SDL_image、libzip 和 libxml2 的头文件与链接库后，可从仓库根目录运行以下命令。示例使用本地依赖目录，尚未验证能在全新环境中重新生成逐字节相同的发行二进制。
+
+```sh
+make build/reader \
+  CXX='zig c++ -target aarch64-linux-gnu.2.33' \
+  CXXFLAGS='-std=c++17 -O0' \
+  INCLUDE="-Isrc -I${BRICK_SYSROOT}/usr/include -I${BRICK_SYSROOT}/usr/include/libxml2 -I${BRICK_SYSROOT}/usr/lib/aarch64-linux-gnu" \
+  LDFLAGS="-Wl,-s -L${BRICK_LINK_LIBS} -lSDL -lSDL_ttf -lSDL_image -lzip -lxml2"
+```
 
 依赖头文件准备妥当后，使用 C++17 编译 `build/reader`。布局边界可单独检查：
 

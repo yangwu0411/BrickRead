@@ -809,8 +809,10 @@ bool FileSelector::render(SDL_Surface* dst,bool force) {
     std::vector<std::string> tabs={"全部书籍","我的收藏","最近阅读"};
     for (const auto& tab:s->folder_tabs) tabs.push_back(tab.first);
     const int left=170, right=SCREEN_WIDTH-160, slot_width=std::max(80,(right-left)/3);
-    size_t start=s->tab_index>1 ? s->tab_index-1 : 0;
-    if (tabs.size()>3 && start+3>tabs.size()) start=tabs.size()-3;
+    constexpr size_t visible_tabs=3;
+    const size_t tab_count=std::min(tabs.size(),visible_tabs);
+    const size_t preferred_start=s->tab_index>0 ? s->tab_index-1 : 0;
+    const size_t start=std::min(preferred_start,tabs.size()-tab_count);
     TTF_Font* nav_badge_font=cached_load_font("resources/fonts/system-full.ttf",14,FontLoadErrorOpt::NoThrow);
     if (!nav_badge_font) nav_badge_font=font;
     constexpr int nav_text_y=18;
@@ -825,7 +827,7 @@ bool FileSelector::render(SDL_Surface* dst,bool force) {
         label(dst,nav_badge_font,text,badge_text,x+(width-text_width)/2,cy-TTF_FontHeight(nav_badge_font)/2,width);
     };
     constexpr int nav_badge_gap=14;
-    const size_t tab_end=std::min(tabs.size(),start+3);
+    const size_t tab_end=start+tab_count;
     for (size_t i=start; i<tab_end; ++i) {
         int x=left+static_cast<int>(i-start)*slot_width;
         int text_width=0; TTF_SizeUTF8(font,tabs[i].c_str(),&text_width,nullptr);
