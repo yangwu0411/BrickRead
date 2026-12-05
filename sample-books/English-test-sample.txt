@@ -1,0 +1,9 @@
+Brick Reader: English Test Sample
+
+Morning light settles across the page. A good reading space leaves room for both the words and the reader's imagination.
+
+This original sample checks English text, punctuation, line wrapping, automatic scrolling, and reading progress. Long sentences should flow naturally from one line to the next without skipping words or hiding the last line.
+
+Numbers and punctuation: 0123456789, . ! ? ; : " ' ( ) -
+
+After testing, add your own EPUB or TXT books to the library.

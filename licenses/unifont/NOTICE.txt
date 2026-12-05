@@ -1,0 +1,19 @@
+GNU Unifont 15.0.01
+
+Copyright © 1998-2022 Roman Czyborra, Paul Hardy, Qianqian Fang,
+Andrew Miller, Johnnie Weaver, David Corbett, Nils Moskopp,
+Rebecca Bettencourt, and others.
+
+Official original font:
+https://ftp.gnu.org/gnu/unifont/unifont-15.0.01/unifont-15.0.01.ttf
+SHA-256: 299459bc34e915b1c18dd38677739f41d0b2a6d79b93f480cd157ef24da675ab
+
+Official source package:
+https://ftp.gnu.org/gnu/unifont/unifont-15.0.01/unifont-15.0.01.tar.gz
+
+This font is dual licensed: SIL Open Font License 1.1, or GNU GPL version
+2 or later with the GNU Font Embedding Exception. The official COPYING
+and OFL-1.1.txt from the source archive are reproduced in this directory.
+Pixel Relaxed, Pixel Airy, Pixel Spacious and Pixel Wide are modified font
+variants generated from the original using tools/make_spacing_fonts.py;
+their vertical metrics and font family names have been changed.
