@@ -30,7 +30,7 @@ void discover_fonts()
     for (const auto &entry: directory_listing(FONT_DIR))
     {
         std::filesystem::path path = std::filesystem::path(FONT_DIR) / entry.name;
-        if (!entry.is_dir && test_font(path))
+        if (!entry.is_dir && !entry.name.empty() && entry.name.front() != '.' && test_font(path))
         {
             available_fonts.push_back(path.string());
         }
