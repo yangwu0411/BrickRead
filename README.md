@@ -4,6 +4,8 @@
 
 [下载 BrickRead V1](https://github.com/yangwu0411/BrickRead/releases) · [English](#english)
 
+![BrickRead 在 Brick Pro 上的实机演示：书架、自动滚动、旋转和随机阅读](resources/brickread-demo.gif)
+
 ## 安装和加书
 
 1. 在 Releases 下载 `BrickRead-V1.0-Brick-BrickPro.zip`。
