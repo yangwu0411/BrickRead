@@ -6,6 +6,8 @@
 
 V1 的 Brick / Brick Pro 安装配置和启动脚本位于 `packaging/brick/`。安装目录名为 `BrickRead`，书库和阅读数据分别位于 `Books/` 和 `ReadingData/`。启动脚本将画面设置为 1024 × 768，并启动 `gptokeyb` 映射按键。 Brick / Brick Pro 安装包使用固件提供的 SDL 兼容库（`/usr/trimui/lib/libSDL-1.2.so.0`），并附带 Debian 的 `libzip.so.4` 及其版权声明。正文按 START 切换自动阅读，MENU 打开阅读设置。
 
+Smart Pro S（TG5050）的配置位于 `packaging/smart-pro-s/`，启动分辨率为 1280 × 720。Smart Pro S 安装包附带实机验证过的 SDL 1.2 兼容库，运行时配合固件上的 SDL2。固件自带的 SDL 1.2 在本机试装时出现花屏。
+
 V1 候选使用 Zig 0.17.1 的 C++ 编译器构建。准备面向 AArch64 的 SDL、SDL_ttf、SDL_image、libzip 和 libxml2 的头文件与链接库后，可从仓库根目录运行以下命令。示例使用本地依赖目录，尚未验证能在全新环境中重新生成逐字节相同的发行二进制。
 
 ```sh

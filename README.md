@@ -1,6 +1,6 @@
 # BrickRead · 砖心阅读
 
-给 TrimUI 掌机用的电子书阅读器。V1.0 安装包面向 **TrimUI Brick / Brick Pro**，已在 Brick Pro 上实机试装。书架支持封面、自建分类、收藏、最近阅读和随机选书。
+给 TrimUI 掌机用的电子书阅读器。V1.0 提供 **TrimUI Brick / Brick Pro** 和 **Smart Pro S** 两份安装包，已分别在 Brick Pro 和 Smart Pro S 上实机试装。书架支持封面、自建分类、收藏、最近阅读和随机选书。
 
 [下载 BrickRead V1](https://github.com/yangwu0411/BrickRead/releases) · [English](#english)
 
@@ -8,7 +8,7 @@
 
 ## 安装和加书
 
-1. 在 Releases 下载 `BrickRead-V1.0-Brick-BrickPro.zip`。
+1. 在 Releases 选择对应机型的 ZIP。Brick / Brick Pro 下载 `BrickRead-V1.0-Brick-BrickPro.zip`，Smart Pro S 下载 `BrickRead-V1.0-SmartProS.zip`。
 2. 解压后，把整个 `BrickRead` 文件夹复制到存储卡的 `Apps` 目录，确保启动脚本位于 `Apps/BrickRead/launch.sh`。
 3. 安全弹出存储卡，在掌机应用列表打开 **BrickRead V1**。进入「全部书籍」即可看到随包附带的中英文 EPUB 使用指南。
 4. 将自己的书放进 `Apps/BrickRead/Books`。可以在这里新建子文件夹，作为书架分类。
@@ -32,9 +32,9 @@
 
 ## English
 
-BrickRead is an ebook reader for TrimUI handhelds. The V1.0 package targets **TrimUI Brick / Brick Pro** and was tested on a Brick Pro. It supports EPUB, TXT, MD, and MARKDOWN. The bookshelf offers covers, custom categories, Favorites, Recent Reading, and random selection.
+BrickRead is an ebook reader for TrimUI handhelds. V1.0 has separate packages for **TrimUI Brick / Brick Pro** and **Smart Pro S**, tested on a Brick Pro and a Smart Pro S respectively. It supports EPUB, TXT, MD, and MARKDOWN. The bookshelf offers covers, custom categories, Favorites, Recent Reading, and random selection.
 
-1. Download `BrickRead-V1.0-Brick-BrickPro.zip` from [Releases](https://github.com/yangwu0411/BrickRead/releases).
+1. Download the ZIP for your model from [Releases](https://github.com/yangwu0411/BrickRead/releases). Choose `BrickRead-V1.0-Brick-BrickPro.zip` for Brick / Brick Pro or `BrickRead-V1.0-SmartProS.zip` for Smart Pro S.
 2. Extract it and copy the entire `BrickRead` folder into `Apps` on your SD card. The launcher script should be at `Apps/BrickRead/launch.sh`.
 3. Safely eject the card and launch **BrickRead V1**. Chinese and English EPUB guides are included in All Books.
 4. Put your books in `Apps/BrickRead/Books`. Subfolders become bookshelf categories.
