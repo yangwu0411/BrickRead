@@ -508,6 +508,13 @@ void centered_book_title(SDL_Surface* dst, TTF_Font* font, const std::string& ti
     SDL_Color ink{75,48,22,0};
     for (const auto& text:lines) {int tw=0; TTF_SizeUTF8(font,text.c_str(),&tw,nullptr); label(dst,font,text,ink,x+std::max(0,(w-tw)/2),top,w-10); top+=lineheight;}
 }
+bool smart_pro_s_layout() {
+    return SCREEN_WIDTH==1280 && SCREEN_HEIGHT==720;
+}
+int shelf_cover_width(int cell_width, int cover_height) {
+    const int available=cell_width-44;
+    return smart_pro_s_layout() ? std::min(available,cover_height*3/4) : available;
+}
 void draw_cover_inner_shadow(SDL_Surface* dst,int x,int y,int w,int h) {
     if (w<=0 || h<=0) return;
     static surface_unique_ptr shadow;
@@ -703,13 +710,14 @@ bool FileSelector::render(SDL_Surface* dst,bool force) {
             if (percentage>0) rounded_fill(dst,bar_x,y+103,std::max(1,bar_w*percentage/100),6,3,rgb(191,133,65));
         } else if (has_book) label(dst,font,"打开后显示阅读进度",muted,text_x,y+92,text_w);
         int gap=20, cell=(w-gap)/2, row_y=y+continue_height+section_gap;
-        constexpr int card_height=116, row_step=132;
+        const int card_height=smart_pro_s_layout() ? 104 : 116, row_step=card_height+16;
         const char* titles[]={"全部书籍","我的收藏","最近阅读","随机阅读"};
         for (int i=1;i<=4;++i) {
             int x=margin+((i-1)%2)*(cell+gap);
             int card_y=row_y+((i-1)/2)*row_step;
             rounded_fill(dst,x,card_y,cell,card_height,15,s->home_selection==i ? rgb(238,214,177) : rgb(239,231,218));
-            int cx=x+cell/2, cy=card_y+36; Uint32 icon=rgb(126,101,82);
+            const int content_shift=smart_pro_s_layout() ? -7 : 0;
+            int cx=x+cell/2, cy=card_y+36+content_shift; Uint32 icon=rgb(126,101,82);
             Uint32 card=s->home_selection==i ? rgb(238,214,177) : rgb(239,231,218);
             auto stroke=[&](int x1,int y1,int x2,int y2) {
                 int steps=std::max(std::abs(x2-x1),std::abs(y2-y1));
@@ -753,9 +761,9 @@ bool FileSelector::render(SDL_Surface* dst,bool force) {
             }
             const char* title_text=titles[i-1];
             int title_w=0; TTF_SizeUTF8(heading,title_text,&title_w,nullptr);
-            label(dst,heading,title_text,ink,cx-title_w/2,card_y+65,cell-40);
+            label(dst,heading,title_text,ink,cx-title_w/2,card_y+(smart_pro_s_layout() ? 59 : 65)+content_shift,cell-40);
         }
-        constexpr int quote_gap=40;
+        const int quote_gap=smart_pro_s_layout() ? 30 : 40;
         const int quote_y=row_y+row_step+card_height+quote_gap;
         label(dst,font,"每日不止一句",muted,margin,quote_y+10,w);
         int quote_prefix_width=0, quote_emphasis_width=0;
@@ -793,7 +801,7 @@ bool FileSelector::render(SDL_Surface* dst,bool force) {
     }
     const int columns=4, rows=2, header=62, footer=44, gap=18;
     int cellw=(SCREEN_WIDTH-gap*(columns+1))/columns, cellh=(SCREEN_HEIGHT-header-footer-gap*(rows+1))/rows;
-    int coverw=cellw-44, coverh=cellh-47;
+    const int coverh=cellh-47, coverw=shelf_cover_width(cellw,coverh);
     size_t first=s->page*PAGE_SIZE, count=std::min(PAGE_SIZE,s->entries.size()-std::min(first,s->entries.size()));
     if (s->covers.size()!=count) {s->covers.clear(); for(size_t i=0;i<count;i++) { const auto& e=s->entries[first+i]; s->covers.push_back(e.is_dir ? surface_unique_ptr{} : load_cover(s->targets[first+i],coverw,coverh)); }}
     static surface_unique_ptr shelf_logo(IMG_Load(SDL_getenv("BRICKREAD_CONFIG")
@@ -1021,7 +1029,7 @@ SDL_Surface* FileSelector::copy_selected_cover(SDL_Surface* screen) const {
         if (state->entries.empty() || state->entries[state->cursor].is_dir) return nullptr;
         constexpr int columns=4, rows=2, header=62, footer=44, gap=18;
         int cellw=(SCREEN_WIDTH-gap*(columns+1))/columns, cellh=(SCREEN_HEIGHT-header-footer-gap*(rows+1))/rows;
-        int coverw=cellw-44, coverh=cellh-47; size_t local=state->cursor-state->page*PAGE_SIZE;
+        const int coverh=cellh-47, coverw=shelf_cover_width(cellw,coverh); size_t local=state->cursor-state->page*PAGE_SIZE;
         if (local>=PAGE_SIZE || coverw<=0 || coverh<=0) return nullptr;
         int x=gap+static_cast<int>(local%columns)*(cellw+gap), y=header+gap+static_cast<int>(local/columns)*(cellh+gap);
         src={static_cast<Sint16>(x+(cellw-coverw)/2),static_cast<Sint16>(y),static_cast<Uint16>(coverw),static_cast<Uint16>(coverh)};
