@@ -1,58 +1,48 @@
-## [Pixel Reader](https://github.com/ealang/pixel-reader)
+# BrickRead · 砖心阅读
 
-An ebook reader app for the Miyoo Mini. Supports epub and txt formats.
+给 TrimUI 掌机用的电子书阅读器。V1.0 安装包面向 **TrimUI Brick / Brick Pro**，已在 Brick Pro 上实机试装。书架支持封面、自建分类、收藏、最近阅读和随机选书。
 
-![Screenshot](resources/demo.gif)
+[下载 BrickRead V1](https://github.com/yangwu0411/BrickRead/releases) · [English](#english)
 
-## Miyoo Mini Installation
+## 安装和加书
 
-Supports Onion, MiniUI, and the default/factory OS.
+1. 在 Releases 下载 `BrickRead-V1.0-Brick-BrickPro.zip`。
+2. 解压后，把整个 `BrickRead` 文件夹复制到存储卡的 `Apps` 目录，确保启动脚本位于 `Apps/BrickRead/launch.sh`。
+3. 安全弹出存储卡，在掌机应用列表打开 **BrickRead V1**。进入「全部书籍」即可看到随包附带的中英文 EPUB 使用指南。
+4. 将自己的书放进 `Apps/BrickRead/Books`。可以在这里新建子文件夹，作为书架分类。
 
-1. [Download the latest release](https://github.com/ealang/pixel-reader/releases). Make sure to get the correct zip file for your OS. For Onion or default/factory OS: `pixel_reader_onion_xxx.zip`. For MiniUI: `pixel_reader_miniui_xxx.zip`. 
-2. Extract the zip into the root of your SD card.
-3. Boot your device, and the app should now show up in the apps/tools list.
+支持 **EPUB、TXT、MD 和 MARKDOWN**。EPUB 可以带图片、封面和章节目录。Markdown 以纯文本打开。中文 TXT 如果乱码，可以另存为 UTF-8 再导入。
 
-The default location for book files is `Media/Books`.
+## 常用操作
 
-## Development Reference
+| 按键 | 书架 | 阅读正文 |
+| --- | --- | --- |
+| 方向键 | 选书 | 上下逐行滚动，左右翻页 |
+| A / B | 打开 / 返回 | 显隐状态栏 / 合上书 |
+| L1 / R1 | 切换分类 | 上一页 / 下一页 |
+| L2 / R2 |  | 向左 / 向右旋转屏幕 |
+| MENU | 阅读设置 | 阅读设置 |
+| SELECT | 所选项目的操作菜单 | 打开目录 |
+| X | 随机打开一本书 |  |
+| START |  | 开关自动滚动 |
 
-### Desktop Build
+换卡或重装前，可以备份 `Books` 和 `ReadingData`。阅读进度、最近阅读、收藏与设置保存在 `ReadingData`。
 
-Install dependencies (Ubuntu):
-```
-apt install make g++ libxml2-dev libzip-dev libsdl1.2-dev libsdl-ttf2.0-dev libsdl-image1.2-dev
-```
+## English
 
-Build:
-```
-make -j
-```
+BrickRead is an ebook reader for TrimUI handhelds. The V1.0 package targets **TrimUI Brick / Brick Pro** and was tested on a Brick Pro. It supports EPUB, TXT, MD, and MARKDOWN. The bookshelf offers covers, custom categories, Favorites, Recent Reading, and random selection.
 
-Find app in `build/reader`.
+1. Download `BrickRead-V1.0-Brick-BrickPro.zip` from [Releases](https://github.com/yangwu0411/BrickRead/releases).
+2. Extract it and copy the entire `BrickRead` folder into `Apps` on your SD card. The launcher script should be at `Apps/BrickRead/launch.sh`.
+3. Safely eject the card and launch **BrickRead V1**. Chinese and English EPUB guides are included in All Books.
+4. Put your books in `Apps/BrickRead/Books`. Subfolders become bookshelf categories.
 
-### Miyoo Mini Cross-Compile
+On the bookshelf, use the D-pad to select a book, **A** to open it, **B** to go back, and **L1 / R1** to switch categories. **SELECT** opens book actions, and **X** picks a random book.
 
-Cross-compile env is provided by [shauninman/union-miyoomini-toolchain](https://github.com/shauninman/union-miyoomini-toolchain). Docker is required.
+While reading, press **MENU** for settings, **START** to toggle auto-scroll, **SELECT** for the chapter list, **A** to toggle the status bar, and **L2 / R2** to rotate. Left and right or **L1 / R1** turn pages. **B** closes the book. Back up `Books` and `ReadingData` before changing cards.
 
-Fetch git submodules:
-```
-git submodule init && git submodule update
-```
+## 源码与许可 / Source and License
 
-Start shell:
-```
-make miyoo-mini-shell
-```
+原项目 [Pixel Reader](https://github.com/ealang/pixel-reader) 由 Eric Lang（ealang）开发，Brick 版本由 **Yang WU（yangwu0411）**改进。详见 [署名](CREDITS.md)、[GPL 许可证](LICENSE) 和 [构建说明](BUILDING.md)。
 
-Create app packages:
-```
-./cross-compile/miyoo-mini/create_packages.sh <version num>
-```
-
-### Run Tests
-
-[Install gtest](https://github.com/google/googletest/blob/main/googletest/README.md).
-
-```
-make test
-```
+Based on [Pixel Reader](https://github.com/ealang/pixel-reader) by Eric Lang (ealang), adapted for Brick by **Yang WU (yangwu0411)**. See [credits](CREDITS.md), the [GPL license](LICENSE), and the [build notes](BUILDING.md).
